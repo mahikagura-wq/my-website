@@ -1,0 +1,370 @@
+/* =========================================
+   1. THE "CUTE" THEME SETUP
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #fff9f5; /* Soft peach cream */
+    color: #5a4a42; /* Soft chocolate brown */
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevents side-scrolling from animations */
+}
+
+/* =========================================
+   2. NAVBAR (Warm & Rounded)
+   ========================================= */
+.navbar {
+    background: #ffb067;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-left: 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #ffe3c4;
+}
+
+/* =========================================
+   3. BREED CARDS (The Expanding Part!)
+   ========================================= */
+
+.breed-grid {
+    display: grid;
+    /* This creates a responsive grid that fits as many cards as possible */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto; /* Centers the whole grid */
+}
+
+/* =========================================
+   EXPANDING CARD STYLE
+   ========================================= */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 25px; /* Cute rounded corners */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 2px solid transparent;
+    overflow: hidden; /* Keeps the extra text hidden initially */
+    max-height: 380px; /* Default height */
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Stops the images from stretching */
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #ffb067;
+    margin-bottom: 8px;
+}
+
+/* THE EXPANSION MAGIC */
+.card:hover {
+    max-height: 600px; /* Expands to show the note */
+    transform: translateY(-10px); /* Lifts the card up */
+    border-color: #ffb067;
+    box-shadow: 0 15px 30px rgba(255, 176, 103, 0.2);
+}
+
+.extra-info {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fff9f5; /* Light peach background for the note */
+    border-radius: 15px;
+    font-size: 0.9rem;
+    color: #5a4a42;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.4s ease;
+}
+
+.card:hover .extra-info {
+    opacity: 1; /* Shows the note when hovering */
+}
+
+
+/* =========================================
+   9. ABOUT PAGE STYLES
+   ========================================= */
+.about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.about-content {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    max-width: 900px;
+    line-height: 1.8;
+}
+
+.about-content h1 {
+    color: #ffb067;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+.about-content p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #5a4a42;
+}
+
+/* Video Styling */
+.video-container {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 800px;
+    border-radius: 25px;
+    overflow: hidden; /* Rounds the corners of the video */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border: 8px solid white; /* Gives it a cute framed look */
+    transition: transform 0.3s ease;
+}
+
+.video-container:hover {
+    transform: scale(1.02); /* Slight pop when looking at the video */
+}
+
+.video-container iframe, 
+.video-container video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+}
+
+/* Cute Badge for About Page */
+.cat-badge {
+    display: inline-block;
+    background: #ffe3c4;
+    color: #ff9f43;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   4. BEHAVIOUR, HEALTH & FACTS
+   ========================================= */
+.behaviour-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    padding: 40px 5%;
+}
+
+.love-box, .hate-box, .health-box, .facts-box {
+    flex: 1;
+    min-width: 320px;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.love-box:hover, .hate-box:hover, .health-box:hover, .facts-box:hover {
+    transform: translateY(-10px);
+}
+
+.love-box { border-top: 12px solid #55efc4; }   /* Mint Green */
+.hate-box { border-top: 12px solid #ff7675; }   /* Soft Coral */
+.health-box { border-top: 12px solid #74b9ff; } /* Sky Blue */
+.facts-box { border-top: 12px solid #ffe66d; }  /* Butter Yellow */
+
+.behaviour-list {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.behaviour-list li {
+    margin-bottom: 20px;
+    padding-left: 35px;
+    position: relative;
+    font-size: 1.05rem;
+    text-align: left;
+}
+
+.love-box .behaviour-list li::before,
+.hate-box .behaviour-list li::before,
+.health-box .behaviour-list li::before {
+    content: "🐾";
+    position: absolute;
+    left: 0;
+    animation: pawPulse 2s infinite;
+}
+
+.facts-box .behaviour-list li::before {
+    content: "✨";
+    position: absolute;
+    left: 0;
+    animation: starSpin 3s linear infinite;
+}
+
+/* =========================================
+   5. CONTACT PAGE (Center Alignment Fix)
+   ========================================= */
+.contact-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh; /* This pushes the box to the center of the screen */
+    padding: 20px 5%;
+    width: 100%;
+}
+
+.contact-box {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border: 3px dashed #ffb067;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* =========================================
+   6. FOOTER & BUTTONS
+   ========================================= */
+.btn, .back-link {
+    display: inline-block;
+    background: #ffb067;
+    color: white !important;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 176, 103, 0.3);
+}
+
+.btn:hover, .back-link:hover {
+    background: #ee5253;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #332d2a;
+    color: #fdf6f0;
+    margin-top: 60px;
+}
+
+/* =========================================
+   7. ANIMATIONS (Moving Things)
+   ========================================= */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.floating-icon {
+    font-size: 3rem;
+    position: absolute;
+    z-index: 1;
+    animation: float 4s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+@keyframes peek {
+    0%, 100% { bottom: -50px; }
+    50% { bottom: 0px; }
+}
+
+.peeking-cat {
+    position: fixed;
+    bottom: -50px;
+    right: 50px;
+    font-size: 4rem;
+    z-index: 100;
+    animation: peek 6s ease-in-out infinite;
+}
+
+@keyframes pawPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes starSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.btn-pulse {
+    animation: pulse-orange 2s infinite;
+}
+
+@keyframes pulse-orange {
+    0% { box-shadow: 0 0 0 0 rgba(255, 176, 103, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 176, 103, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 176, 103, 0); }
+}
+
+/* Extra Style for About Video */
+.video-wrapper {
+    margin: 30px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 5px solid white;
+    display: inline-block;
+}
